@@ -34,7 +34,9 @@ noremap("n", "<C-u>", "<C-u>zz")
 remap("v", "p", '"_dP')
 remap("n", "<leader>w", "<C-w>")
 
-noremap("n", "<C-_>", ":Switch<CR>")
+if vim.g.vscode == nil then
+  noremap("n", "<C-_>", ":Switch<CR>")
+end
 
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.cmd([[
@@ -44,18 +46,20 @@ vim.cmd([[
     " Marks
     nmap - '
 
-
     vnoremap J :m '>+1<CR>gv=gv
     vnoremap K :m '<-2<CR>gv=gv
+    
     " Search
     nnoremap N Nzz
     nnoremap n nzz
+]])
 
-
+if vim.g.vscode == nil then
+  vim.cmd([[
     " Easymotion
     map ø <Plug>(easymotion-prefix)s
-
-]])
+  ]])
+end
 
 -- files
 --
@@ -128,33 +132,41 @@ if vim.g.vscode == nil then
 
     ]])
 else
-  noremap("n", "<tab>", "<Cmd>call VSCodeNotify('workbench.action.nextEditorInGroup')<CR>")
-  noremap("n", "<s-tab>", "<Cmd>call VSCodeNotify('workbench.action.previousEditorInGroup')<CR>")
-  vim.cmd([[
-
-    nnoremap <leader>ff <Cmd>call VSCodeNotify("workbench.action.quickOpen")<CR>
-    nnoremap gs <Cmd>call VSCodeNotify('editor.action.revealDefinitionAside')<CR>
-    nnoremap <leader>op <Cmd>call VSCodeNotify('workbench.view.explorer')<CR>
-    nnoremap gn <Cmd>call VSCodeNotify('editor.action.marker.next')<CR>
-    nnoremap gp <Cmd>call VSCodeNotify('editor.action.marker.prev')<CR>
-    nnoremap <leader>e  <Cmd>call VSCodeNotify('workbench.files.action.showActiveFileInExplorer')<CR>
-
-    nnoremap <leader>wL <Cmd>call VSCodeNotify('workbench.action.moveEditorToNextGroup')<CR>
-    nnoremap <leader>wH <Cmd>call VSCodeNotify('workbench.action.moveEditorToPreviousGroup')<CR>
-    nnoremap <leader>wL <Cmd>call VSCodeNotify('workbench.action.moveEditorToNextGroup')<CR>
-    nnoremap <leader>wH <Cmd>call VSCodeNotify('workbench.action.moveEditorToPreviousGroup')<CR>
-    nnoremap <leader>wJ <Cmd>call VSCodeNotify('workbench.action.splitDown')<CR>
-    nnoremap <leader>r <Cmd>call VSCodeNotify('editor.action.refactor')<CR>
-    nnoremap <leader>pr <Cmd>call VSCodeNotify('workbench.action.debug.start')<CR>
-    nnoremap <leader>r <Cmd>call VSCodeNotify('editor.action.refactor')<CR>
-    nnoremap <leader>wo <Cmd>call VSCodeNotify('workbench.action.closeOtherEditors')<CR><Cmd>call VSCodeNotify('workbench.action.closeEditorsInOtherGroups')<CR>
-    nnoremap <leader>bk <Cmd>call VSCodeNotify('workbench.action.closeWindow')
-    nnoremap <leader>ve :e ~/.config/nvim/init.lua<CR>
-    nnoremap <leader>vk :e ~/.config/nvim/lua/user/keymap.lua<CR>
-
-
-  ]])
-
-  remap("n", "<leader>gg", "<Cmd>call VSCodeNotify('lazygit.openLazygit')<CR>")
-  remap("n", "<leader>rn", "<Cmd>call VSCodeNotify('editor.action.rename')<CR>")
+  noremap("n", "<leader>ff", "<Cmd>lua require('vscode').call('workbench.action.quickOpen')<CR>")
+  noremap("n", "<leader>ft", "<Cmd>lua require('vscode').call('workbench.action.findInFiles')<CR>")
+  noremap("n", "<leader>fb", "<Cmd>lua require('vscode').call('workbench.action.showAllEditors')<CR>")
+  noremap("n", "<leader>fs", "<Cmd>lua require('vscode').call('workbench.action.gotoSymbol')<CR>")
+  noremap("n", "<leader>fc", "<Cmd>lua require('vscode').call('workbench.action.showCommands')<CR>")
+  
+  noremap("n", "gs", "<Cmd>lua require('vscode').call('editor.action.revealDefinitionAside')<CR>")
+  noremap("n", "<leader>e", "<Cmd>lua require('vscode').call('workbench.files.action.showActiveFileInExplorer')<CR>")
+  noremap("n", "gn", "<Cmd>lua require('vscode').call('editor.action.marker.next')<CR>")
+  noremap("n", "gp", "<Cmd>lua require('vscode').call('editor.action.marker.prev')<CR>")
+  
+  noremap("n", "<leader>wL", "<Cmd>lua require('vscode').call('workbench.action.moveEditorToNextGroup')<CR>")
+  noremap("n", "<leader>wH", "<Cmd>lua require('vscode').call('workbench.action.moveEditorToPreviousGroup')<CR>")
+  noremap("n", "<leader>wJ", "<Cmd>lua require('vscode').call('workbench.action.moveEditorToBelowGroup')<CR>")
+  noremap("n", "<leader>wK", "<Cmd>lua require('vscode').call('workbench.action.moveEditorToAboveGroup')<CR>")
+  
+  noremap("n", "<leader>r", "<Cmd>lua require('vscode').call('editor.action.refactor')<CR>")
+  noremap("n", "<leader>rn", "<Cmd>lua require('vscode').call('editor.action.rename')<CR>")
+  noremap("n", "<leader>ca", "<Cmd>lua require('vscode').call('editor.action.quickFix')<CR>")
+  
+  noremap("n", "<leader>gg", "<Cmd>lua require('vscode').call('lazygit.openLazygit')<CR>")
+  noremap("n", "<leader>gr", "<Cmd>lua require('vscode').call('git.revertSelectedRanges')<CR>")
+  
+  vim.keymap.set("n", "<leader>wo", function()
+    require('vscode').call('workbench.action.closeOtherEditors')
+    require('vscode').call('workbench.action.closeEditorsInOtherGroups')
+  end, { noremap = true, silent = true })
+  noremap("n", "<leader>bk", "<Cmd>lua require('vscode').call('workbench.action.closeActiveEditor')<CR>")
+  
+  noremap("n", "zc", "<Cmd>lua require('vscode').call('editor.fold')<CR>")
+  noremap("n", "zo", "<Cmd>lua require('vscode').call('editor.unfold')<CR>")
+  noremap("n", "za", "<Cmd>lua require('vscode').call('editor.toggleFold')<CR>")
+  noremap("n", "zM", "<Cmd>lua require('vscode').call('editor.foldAll')<CR>")
+  noremap("n", "zR", "<Cmd>lua require('vscode').call('editor.unfoldAll')<CR>")
+  
+  noremap("n", "<leader>ve", ":e ~/.config/nvim/init.lua<CR>")
+  noremap("n", "<leader>vk", ":e ~/.config/nvim/lua/user/keymap.lua<CR>")
 end

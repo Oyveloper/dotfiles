@@ -3,85 +3,57 @@ local vscodefun = function()
 end
 
 return {
-  {
-    "tpope/vim-surround",
-    lazy = false,
-  },
-  { "AndrewRadev/switch.vim",              lazy = false },
-  -- {
-  --   "asvetliakov/vim-easymotion",
-  --   cond = function()
-  --     return not vscodefun()
-  --   end,
-  --   name = "vsc-easymotion",
-  --   lazy = false,
-  -- },
+  { "AndrewRadev/switch.vim",              cond = vscodefun },
   {
     "easymotion/vim-easymotion",
-    -- cond = vscodefun,
-    lazy = false,
+    cond = vscodefun,
   },
   --Things not required in Vscode
   --
 
-  -- My plugins here
-  { "wbthomason/packer.nvim",              cond = vscodefun },               -- Have packer manage itself
-  { "nvim-lua/plenary.nvim",               cond = vscodefun, lazy = false }, --  ,lua functions  ,ny lots of plugins
-  { "nvim-lua/popup.nvim",                 cond = vscodefun },               -- An implementation of the Popup API from vim in Neovim
-  { "windwp/nvim-autopairs",               cond = vscodefun, lazy = false }, -- Autopairs, integrates with both cmp and treesitter
-  { "tpope/vim-commentary",                lazy = false },
-  { "kyazdani42/nvim-web-devicons",        cond = vscodefun, lazy = false },
+  { "wbthomason/packer.nvim",              cond = vscodefun },
+  { "nvim-lua/plenary.nvim",               cond = vscodefun },
+  { "nvim-lua/popup.nvim",                 cond = vscodefun },
+  { "windwp/nvim-autopairs",               cond = vscodefun },
+  { "tpope/vim-commentary",                cond = vscodefun },
+  { "kyazdani42/nvim-web-devicons",        cond = vscodefun },
   { "kyazdani42/nvim-tree.lua",            cond = vscodefun },
-  { "famiu/bufdelete.nvim",                cond = vscodefun, lazy = false }, -- better bufdelete
+  { "famiu/bufdelete.nvim",                cond = vscodefun },
 
-  { "akinsho/bufferline.nvim",             cond = vscodefun, lazy = false },
+  { "akinsho/bufferline.nvim",             cond = vscodefun },
   { "nvim-lualine/lualine.nvim",           cond = vscodefun },
-  { "akinsho/toggleterm.nvim",             cond = vscodefun, lazy = false },
+  { "akinsho/toggleterm.nvim",             cond = vscodefun },
   { "ahmedkhalf/project.nvim",             cond = vscodefun },
-  { "lukas-reineke/indent-blankline.nvim", cond = vscodefun, lazy = false },
+  { "lukas-reineke/indent-blankline.nvim", cond = vscodefun },
   { "goolord/alpha-nvim",                  cond = vscodefun },
-  { "folke/which-key.nvim",                cond = vscodefun, lazy = false },
+  { "folke/which-key.nvim",                cond = vscodefun, event = "VeryLazy" },
 
-  -- Colorschemes
-  { "martinsione/darkplus.nvim",           cond = vscodefun, cond = vscodefun, lazy = false },
-  { "NTBBloodbath/doom-one.nvim",          cond = vscodefun, lazy = false },
-  { "morhetz/gruvbox",                     cond = vscodefun, lazy = false },
-  { "joshdick/onedark.vim",                cond = vscodefun, lazy = false },
-  "lunarvim/Onedarker.nvim",
-
-  { "arcticicestudio/nord-vim",      cond = vscodefun, lazy = false },
-  { "EdenEast/nightfox.nvim",        cond = vscodefun, lazy = false },
-  { "tomasiser/vim-code-dark",       cond = vscodefun, lazy = false },
-  { "sonph/onehalf",                 rtp = "vim",      cond = vscodefun, lazy = false },
-  { "drewtempelmeyer/palenight.vim", cond = vscodefun, lazy = false },
-  { "sainnhe/gruvbox-material",      cond = vscodefun, lazy = false },
-  { "ntk148v/vim-horizon",           cond = vscodefun, lazy = false },
-  { "NLKNguyen/papercolor-theme",    cond = vscodefun, lazy = false },
-  {
-    "Mofiqul/vscode.nvim",
-    cond = vscodefun,
-    lazy = false,
-  },
+  { "martinsione/darkplus.nvim",           cond = vscodefun },
+  { "NTBBloodbath/doom-one.nvim",          cond = vscodefun },
+  { "morhetz/gruvbox",                     cond = vscodefun },
+  { "joshdick/onedark.vim",                cond = vscodefun },
+  { "lunarvim/Onedarker.nvim",             cond = vscodefun },
+  { "arcticicestudio/nord-vim",            cond = vscodefun },
+  { "EdenEast/nightfox.nvim",              cond = vscodefun },
+  { "tomasiser/vim-code-dark",             cond = vscodefun },
+  { "sonph/onehalf",                       rtp = "vim", cond = vscodefun },
+  { "drewtempelmeyer/palenight.vim",       cond = vscodefun },
+  { "sainnhe/gruvbox-material",            cond = vscodefun },
+  { "ntk148v/vim-horizon",                 cond = vscodefun },
+  { "NLKNguyen/papercolor-theme",          cond = vscodefun },
   {
     "olivercederborg/poimandres.nvim",
     opts = function()
-      require("poimandres").setup({
-        -- leave this setup function empty for default opts
-        -- or refer to the optsuration section
-        -- for optsuration options
-      })
+      require("poimandres").setup({})
     end,
     cond = vscodefun,
-    lazy = false,
   },
-
   {
     "catppuccin/nvim",
     as = "catppuccin",
     cond = vscodefun,
   },
-
-  { "NvChad/base46",                 cond = vscodefun },
+  { "NvChad/base46",                       cond = vscodefun },
 
   -- cmp plugins
   --[[ { "hrsh7th/nvim-cmp" }, -- The completion plugin ]]
@@ -144,8 +116,7 @@ return {
     cond = vscodefun,
   },
 
-  -- Copilot
-  { "github/copilot.vim",              cond = vscodefun, lazy = false }, --Copilot
+  { "github/copilot.vim",              cond = vscodefun },
 
   -- Telescope
   { "nvim-telescope/telescope.nvim",   cond = vscodefun },
@@ -161,9 +132,7 @@ return {
   },
   { "nvim-treesitter/nvim-treesitter-context",     cond = vscodefun },
   { "JoosepAlviste/nvim-ts-context-commentstring", cond = vscodefun },
-  --{ "p00f/nvim-ts-rainbow", cond = vscodefun, lazy = false },
-  { "windwp/nvim-ts-autotag",                      cond = vscodefun, lazy = false },
-  { "nvim-treesitter/nvim-treesitter-textobjects", cond = vscodefun, lazy = false },
+  { "windwp/nvim-ts-autotag",                      cond = vscodefun },
   { "nvim-telescope/telescope-file-browser.nvim",  cond = vscodefun },
 
   -- Lua
@@ -215,30 +184,23 @@ return {
       signcolumn = true, -- Toggle with `:Gitsigns toggle_signs`
     },
   },
-  { "kdheepak/lazygit.vim",        cond = vscodefun, lazy = false },
+  { "kdheepak/lazygit.vim",            cond = vscodefun, cmd = "LazyGit" },
 
   --{ "yorickpeterse/nvim-window.git", cond = vscodefun },
 
   -- Highlight colors
-  { "norcalli/nvim-colorizer.lua", cond = vscodefun },
+  { "norcalli/nvim-colorizer.lua",     cond = vscodefun },
 
-  { "stevearc/dressing.nvim",      cond = vscodefun },
+  { "stevearc/dressing.nvim",          cond = vscodefun },
 
-  { "yamatsum/nvim-cursorline",    cond = vscodefun },
+  { "yamatsum/nvim-cursorline",        cond = vscodefun },
 
   -- Firevim
-  {
-    "glacambre/firenvim",
-    build = function()
-      vim.fn["firenvim#install"](0)
-    end,
-    cond = vscodefun,
-  },
 
   -- Dap
   --
   { "mfussenegger/nvim-dap",           cond = vscodefun },
-  { "rcarriga/nvim-dap-ui",            cond = vscodefun },
+  { "rcarriga/nvim-dap-ui",            cond = vscodefun, dependencies = "nvim-neotest/nvim-nio" },
   { "theHamsta/nvim-dap-virtual-text", cond = vscodefun },
   { "ldelossa/nvim-dap-projects",      cond = vscodefun },
   {
@@ -278,5 +240,6 @@ return {
   {
     "nvim-telescope/telescope-file-browser.nvim",
     dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
+    cond = vscodefun,
   },
 }

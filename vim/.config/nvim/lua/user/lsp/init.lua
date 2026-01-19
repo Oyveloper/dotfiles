@@ -11,7 +11,7 @@ lsp_format.setup({
 lsp_zero.preset("recommended")
 
 lsp_zero.ensure_installed({
-  "tsserver",
+  -- "tsserver",
   "eslint",
   "pyright",
   "rust_analyzer",

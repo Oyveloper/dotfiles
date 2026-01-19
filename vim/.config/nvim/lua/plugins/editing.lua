@@ -1,21 +1,44 @@
+local vscodefun = function()
+  return vim.g.vscode == nil
+end
+
 return {
   {
     "echasnovski/mini.ai",
     config = function()
       require("mini.ai").setup()
     end,
-    lazy = false,
+    cond = vscodefun,
+  },
+
+  {
+    "echasnovski/mini.surround",
+    config = function()
+      require("mini.surround").setup()
+    end,
+  },
+  {
+    "echasnovski/mini.align",
+    config = function()
+      require("mini.align").setup()
+    end,
+    cond = vscodefun,
+  },
+  {
+    'michaeljsmith/vim-indent-object',
+    cond = vscodefun,
   },
 
   {
     "DanielWeidinger/nvim-sshfs",
-    lazy = false,
+    cond = vscodefun,
+    cmd = { "SSHFSConnect", "SSHFSDisconnect" },
     opts = function()
       require("sshfs").setup({
         mnt_base_dir = vim.fn.expand("$HOME") .. "/mnt",
-        width = 0.6,       -- host window width
-        height = 0.5,      -- host window height
-        connection_icon = "✓", -- icon for connection indication
+        width = 0.6,
+        height = 0.5,
+        connection_icon = "✓",
       })
     end,
   },
@@ -25,11 +48,14 @@ return {
     cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewToggleFiles", "DiffviewFocusFiles" },
     opts = {},
     keys = { { "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "DiffView" } },
+    cond = vscodefun,
   },
 
   {
     "stevearc/conform.nvim",
     optional = true,
+    cond = vscodefun,
+    event = { "BufReadPre", "BufNewFile" },
     opts = {
       formatters_by_ft = {
         ["markdown"] = { { "prettierd", "prettier" } },

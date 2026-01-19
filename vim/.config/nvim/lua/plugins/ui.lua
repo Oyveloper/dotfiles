@@ -1,6 +1,11 @@
+local vscodefun = function()
+  return vim.g.vscode == nil
+end
+
 return {
   {
     "j-hui/fidget.nvim",
+    cond = vscodefun,
     opts = {
       -- options
     },
@@ -8,6 +13,7 @@ return {
   {
     "2kabhishek/nerdy.nvim",
     cmd = "Nerdy",
+    cond = vscodefun,
     keys = {
       { "<leader>ni", "<cmd>Nerdy<cr>", desc = "Pick Icon" },
     },
@@ -19,6 +25,7 @@ return {
   -- },
   {
     "folke/noice.nvim",
+    cond = vscodefun,
     opts = function(_, opts)
       table.insert(opts.routes, {
         filter = {
