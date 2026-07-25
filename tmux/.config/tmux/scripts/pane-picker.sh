@@ -20,5 +20,5 @@ selection="$(
 
 pane_id="${selection%%$'\t'*}"
 session_id="$(tmux display-message -p -t "$pane_id" '#{session_id}')"
-tmux switch-client -t "$session_id"
-tmux select-pane -t "$pane_id"
+window_id="$(tmux display-message -p -t "$pane_id" '#{window_id}')"
+tmux switch-client -t "$session_id" \; select-window -t "$window_id" \; select-pane -t "$pane_id"

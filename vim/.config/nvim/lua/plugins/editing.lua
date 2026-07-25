@@ -2,6 +2,31 @@ local vscodefun = function()
   return vim.g.vscode == nil
 end
 
+local function project_ruff(self, ctx)
+  return require("conform.util").find_executable({ ".venv/bin/ruff" }, "ruff")(self, ctx)
+end
+
+local function biome_check_args(_, ctx)
+  local config_path = vim.fs.find({
+    "biome.json",
+    "biome.jsonc",
+    ".biome.json",
+    ".biome.jsonc",
+  }, {
+    path = ctx.dirname,
+    upward = true,
+  })[1]
+
+  return {
+    "check",
+    "--write",
+    "--config-path",
+    config_path,
+    "--stdin-file-path",
+    "$FILENAME",
+  }
+end
+
 return {
   {
     "echasnovski/mini.nvim",
@@ -36,26 +61,45 @@ return {
 
   {
     "stevearc/conform.nvim",
-    optional = true,
     cond = vscodefun,
     event = { "BufReadPre", "BufNewFile" },
+    cmd = { "ConformInfo" },
+    keys = {
+      {
+        "<leader>cf",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end,
+        mode = "n",
+        desc = "Format buffer",
+      },
+    },
     opts = {
       formatters_by_ft = {
-        ["markdown"] = { { "prettierd", "prettier" } },
-        ["markdown.mdx"] = { { "prettierd", "prettier" } },
-        ["javascript"] = { "dprint" },
-        ["javascriptreact"] = { "dprint" },
-        ["typescript"] = { "dprint" },
-        ["typescriptreact"] = { "dprint" },
+        python = { "ruff_fix", "ruff_format" },
+        javascript = { "biome-check" },
+        javascriptreact = { "biome-check" },
+        typescript = { "biome-check" },
+        typescriptreact = { "biome-check" },
+        json = { "biome-check" },
+        jsonc = { "biome-check" },
+        css = { "biome-check" },
+        html = { "biome-check" },
+      },
+      format_on_save = {
+        timeout_ms = 2000,
+        lsp_format = "fallback",
       },
       formatters = {
-        shfmt = {
-          prepend_args = { "-i", "2", "-ci" },
+        ["biome-check"] = {
+          args = biome_check_args,
+          require_cwd = true,
         },
-        dprint = {
-          condition = function(ctx)
-            return vim.fs.find({ "dprint.json" }, { path = ctx.filename, upward = true })[1]
-          end,
+        ruff_fix = {
+          command = project_ruff,
+        },
+        ruff_format = {
+          command = project_ruff,
         },
       },
     },
