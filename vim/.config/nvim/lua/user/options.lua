@@ -10,6 +10,7 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.opt.sidescrolloff = 8
 vim.opt.scrolloff = 8
+vim.g.clipboard = "osc52"
 vim.opt.clipboard = "unnamedplus"
 
 if vim.g.vscode ~= nil then

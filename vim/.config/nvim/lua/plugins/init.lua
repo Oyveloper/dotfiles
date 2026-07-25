@@ -2,6 +2,11 @@ local vscodefun = function()
   return vim.g.vscode == nil
 end
 
+local has_compiler = vim.fn.executable("cc") == 1
+  or vim.fn.executable("gcc") == 1
+  or vim.fn.executable("clang") == 1
+  or vim.fn.executable("zig") == 1
+
 return {
   { "AndrewRadev/switch.vim",              cond = vscodefun },
   {
@@ -16,8 +21,8 @@ return {
   { "nvim-lua/popup.nvim",                 cond = vscodefun },
   { "windwp/nvim-autopairs",               cond = vscodefun },
   { "tpope/vim-commentary",                cond = vscodefun },
-  { "kyazdani42/nvim-web-devicons",        cond = vscodefun },
-  { "kyazdani42/nvim-tree.lua",            cond = vscodefun },
+  { "nvim-tree/nvim-web-devicons",          cond = vscodefun },
+  { "nvim-tree/nvim-tree.lua",              cond = vscodefun },
   { "famiu/bufdelete.nvim",                cond = vscodefun },
 
   { "akinsho/bufferline.nvim",             cond = vscodefun },
@@ -106,7 +111,7 @@ return {
     },
     cond = vscodefun,
   },
-  { "jose-elias-alvarez/null-ls.nvim", cond = vscodefun }, -- for formatters and linters
+  { "nvimtools/none-ls.nvim", cond = vscodefun }, -- for formatters and linters
   --[[ { ]]
   --[[ 	"ray-x/lsp_signature.nvim", ]]
   --[[ }, ]]
@@ -123,11 +128,13 @@ return {
   {
     "nvim-telescope/telescope-fzf-native.nvim",
     build = "make",
-    cond = vscodefun,
+    cond = function()
+      return vscodefun() and has_compiler and vim.fn.executable("make") == 1
+    end,
   }, -- Treesitter
   {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
+    build = has_compiler and ":TSUpdate" or nil,
     cond = vscodefun,
   },
   { "nvim-treesitter/nvim-treesitter-context",     cond = vscodefun },

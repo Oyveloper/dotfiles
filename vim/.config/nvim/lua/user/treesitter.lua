@@ -13,8 +13,13 @@ parser_config.wgsl = {
   },
 }
 
+local has_compiler = vim.fn.executable("cc") == 1
+  or vim.fn.executable("gcc") == 1
+  or vim.fn.executable("clang") == 1
+  or vim.fn.executable("zig") == 1
+
 configs.setup({
-  ensure_installed = {
+  ensure_installed = has_compiler and {
     "go",
     "rust",
     "typescript",
@@ -30,7 +35,7 @@ configs.setup({
     "python",
     "vue",
     "wgsl",
-  },                       -- one of "all", "maintained" (parsers with maintainers), or a list of languages
+  } or {},                 -- one of "all", "maintained" (parsers with maintainers), or a list of languages
   sync_install = false,    -- install languages synchronously (only applied to `ensure_installed`)
   ignore_install = { "" }, -- List of parsers to ignore installing
   autopairs = {

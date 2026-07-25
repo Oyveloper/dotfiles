@@ -42,7 +42,7 @@ nvim_tree.setup({
   renderer = {
     add_trailing = false,
     group_empty = false,
-    highlight_git = true,
+    highlight_git = "name",
     full_name = false,
     highlight_opened_files = "none",
     -- root_folder_modifier = ":~",
@@ -56,9 +56,10 @@ nvim_tree.setup({
       },
     },
     icons = {
-      webdev_colors = true,
       git_placement = "before",
-      padding = " ",
+      padding = {
+        icon = " ",
+      },
       symlink_arrow = " ➛ ",
       show = {
         file = true,
@@ -95,7 +96,7 @@ nvim_tree.setup({
   disable_netrw = true,
   hijack_netrw = true,
   hijack_cursor = false,
-  update_cwd = true,
+  sync_root_with_cwd = true,
   diagnostics = {
     enable = true,
     icons = {
@@ -107,8 +108,10 @@ nvim_tree.setup({
   },
   update_focused_file = {
     enable = true,
-    update_cwd = true,
-    ignore_list = {},
+    update_root = {
+      enable = true,
+      ignore_list = {},
+    },
   },
   system_open = {
     cmd = nil,
@@ -117,10 +120,10 @@ nvim_tree.setup({
   filters = {
     dotfiles = false,
     custom = {},
+    git_ignored = false,
   },
   git = {
     enable = true,
-    ignore = false,
     timeout = 500,
   },
   view = {
@@ -132,8 +135,12 @@ nvim_tree.setup({
     relativenumber = false,
   },
   trash = {
-    cmd = "trash",
-    require_confirm = true,
+    cmd = "gio trash",
+  },
+  ui = {
+    confirm = {
+      trash = true,
+    },
   },
   actions = {
     open_file = {
