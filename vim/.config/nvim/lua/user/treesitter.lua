@@ -33,6 +33,8 @@ configs.setup({
     "json",
     "bash",
     "python",
+    "markdown",
+    "markdown_inline",
     "vue",
     "wgsl",
   } or {},                 -- one of "all", "maintained" (parsers with maintainers), or a list of languages

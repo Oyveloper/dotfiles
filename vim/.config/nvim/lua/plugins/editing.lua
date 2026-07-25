@@ -4,25 +4,8 @@ end
 
 return {
   {
-    "echasnovski/mini.ai",
-    config = function()
-      require("mini.ai").setup()
-    end,
-    cond = vscodefun,
-  },
-
-  {
-    "echasnovski/mini.surround",
-    config = function()
-      require("mini.surround").setup()
-    end,
-  },
-  {
-    "echasnovski/mini.align",
-    config = function()
-      require("mini.align").setup()
-    end,
-    cond = vscodefun,
+    "echasnovski/mini.nvim",
+    lazy = false,
   },
   {
     'michaeljsmith/vim-indent-object',

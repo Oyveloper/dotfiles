@@ -4,6 +4,11 @@ if not status_ok then
 end
 
 local actions = require("telescope.actions")
+local action_state = require("telescope.actions.state")
+
+local function clear_prompt(prompt_bufnr)
+  action_state.get_current_picker(prompt_bufnr):set_prompt("")
+end
 
 telescope.setup({
   defaults = {
@@ -29,7 +34,7 @@ telescope.setup({
         ["<S-CR>"] = actions.select_vertical,
         ["<C-CR>"] = actions.select_horizontal,
         ["<C-t>"] = actions.select_tab,
-        ["<C-u>"] = actions.preview_scrolling_up,
+        ["<C-u>"] = clear_prompt,
         ["<C-d>"] = actions.preview_scrolling_down,
         ["<PageUp>"] = actions.results_scrolling_up,
         ["<PageDown>"] = actions.results_scrolling_down,

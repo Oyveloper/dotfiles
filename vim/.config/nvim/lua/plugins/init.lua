@@ -60,64 +60,13 @@ return {
   },
   { "NvChad/base46",                       cond = vscodefun },
 
-  -- cmp plugins
-  --[[ { "hrsh7th/nvim-cmp" }, -- The completion plugin ]]
-  --[[ { "hrsh7th/cmp-buffer" }, -- buffer completions ]]
-  --[[ { "hrsh7th/cmp-path" }, -- path completions ]]
-  --[[ { "hrsh7th/cmp-cmdline" }, -- cmdline completions ]]
-  --[[ { "saadparwaiz1/cmp_luasnip" }, -- snippet completions ]]
-  --[[ use({ "hrsh7th/cmp-nvim-lsp" }) ]]
-  --[[ use({ "hrsh7th/cmp-nvim-lsp-signature-help" }) ]]
-  --[[ use({ "simrat39/rust-tools.nvim" }) ]]
-  { "simrat39/rust-tools.nvim",      cond = vscodefun }, -- temporary fix for rust-tools errors
-  { "lukas-reineke/lsp-format.nvim", cond = vscodefun },
   { "rcarriga/nvim-notify",          cond = vscodefun },
   {
-    "ojroques/nvim-lspfuzzy",
-    dependencies = {
-      { "junegunn/fzf" },
-      { "junegunn/fzf.vim" }, -- to enable preview (optional)
-    },
-    cond = vscodefun,
-  },
-
-  -- LSP
-  --
-  -- {
-  --   "neovim/nvim-lspconfig",
-  --   opts = {
-  --     diagnostics = { virtual_text = { prefix = "icons" } },
-  --   },
-  -- },
-  {
-    "VonHeikemen/lsp-zero.nvim",
-    dependencies = {
-      -- LSP Support
-      { "neovim/nvim-lspconfig" },
-      { "williamboman/mason.nvim" },
-      { "williamboman/mason-lspconfig.nvim" },
-
-      -- Autocompletion
-      { "hrsh7th/nvim-cmp" },
-      { "hrsh7th/cmp-buffer" },
-      { "hrsh7th/cmp-path" },
-      { "saadparwaiz1/cmp_luasnip" },
-      { "hrsh7th/cmp-nvim-lsp" },
-      { "hrsh7th/cmp-nvim-lua" },
-
-      -- Snippets
-      { "L3MON4D3/LuaSnip" },
-      { "rafamadriz/friendly-snippets" },
-    },
-    cond = vscodefun,
-  },
-  { "nvimtools/none-ls.nvim", cond = vscodefun }, -- for formatters and linters
-  --[[ { ]]
-  --[[ 	"ray-x/lsp_signature.nvim", ]]
-  --[[ }, ]]
-  {
-    "weilbith/nvim-code-action-menu",
-    cmd = "CodeActionMenu",
+    "neovim/nvim-lspconfig",
+    lazy = false,
+    config = function()
+      require("user.lsp")
+    end,
     cond = vscodefun,
   },
 
@@ -134,6 +83,7 @@ return {
   }, -- Treesitter
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "master",
     build = has_compiler and ":TSUpdate" or nil,
     cond = vscodefun,
   },
