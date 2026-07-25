@@ -207,7 +207,7 @@ run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id = "com.tmsoft.BinauralBeatGenerator"
-run = 'layout tiling'
+run = 'layout floating'
 
 [[on-window-detected]]
 if.app-id="com.mitchellh.ghostty"

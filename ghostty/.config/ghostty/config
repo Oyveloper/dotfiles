@@ -10,6 +10,14 @@ keybind  = ctrl+h=goto_split:left
 keybind  = ctrl+k=goto_split:up
 keybind  = ctrl+j=goto_split:down
 
+# Alt+arrow for word navigation
+keybind = alt+left=text:\x1bb
+keybind = alt+right=text:\x1bf
+keybind = alt+backspace=text:\x17
+
+# Click to move cursor
+cursor-click-to-move = true
+
 scrollback-limit = 10000000
 
 # Split window border

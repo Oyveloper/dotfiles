@@ -34,13 +34,12 @@ zinit light Aloxaf/fzf-tab
 # Add in snippets
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
-zinit snippet OMZP::autojump
 # zinit snippet OMZP::kubectl
 # zinit snippet OMZP::kubectx
 # zinit snippet OMZP::command-not-found
 
 # Load completions
-autoload -Uz compinit && compinit
+autoload -Uz compinit && compinit -C
 
 zinit cdreplay -q
 
@@ -80,7 +79,7 @@ alias ls='ls --color'
 
 # Shell integrations
 eval "$(fzf --zsh)"
-# eval "$(zoxide init --cmd cd zsh)"
+eval "$(zoxide init --cmd j zsh)"
 
 alias rvim='sudo -E nvim'
 alias tmn="tmux new"
@@ -92,4 +91,5 @@ alias nvzh="nvim ~/.zshrc"
 alias nvv="nvim ~/.config/nvim/init.vim"
 alias nvskhd="nvim ~/.config/skhd/skhdrc"
 alias nvy="nvim ~/.config/yabai/yabairc"
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 export EDITOR=nvim
