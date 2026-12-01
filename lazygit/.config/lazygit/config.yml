@@ -244,19 +244,26 @@ customCommands:
         title: 'Commit message'
         default: 'Update stack'
         key: 'Message'
-    command: 'git commit -m {{.Form.Message | quote}} && gh stack rebase --upstack --no-trunk'
+    command: |
+      git commit -m {{.Form.Message | quote}} || exit
+      [ -z "$(git status --porcelain)" ] || { git stash push -qu -m lazygit-autostash && trap 'git stash pop -q --index' EXIT; }
+      gh stack rebase --upstack --no-trunk
   - key: 'o'
     context: 'files'
     name: 'stack submit'
     description: 'Sync the stack, then push it and open or update its PRs on GitHub'
     output: 'terminal'
-    command: 'gh stack sync && gh stack submit'
+    command: |
+      [ -z "$(git status --porcelain)" ] || { git stash push -qu -m lazygit-autostash && trap 'git stash pop -q --index' EXIT; }
+      gh stack sync && gh stack submit --auto --open
   - key: 'p'
     context: 'files'
     name: 'stack sync'
     description: 'Rebase the stack on trunk, push it, and sync PR state'
     output: 'terminal'
-    command: 'gh stack sync'
+    command: |
+      [ -z "$(git status --porcelain)" ] || { git stash push -qu -m lazygit-autostash && trap 'git stash pop -q --index' EXIT; }
+      gh stack sync
   - key: 't'
     context: 'localBranches'
     name: 'stack top'
@@ -268,7 +275,11 @@ customCommands:
     name: 'stack absorb'
     description: 'Fold staged changes into the stack commits they belong to, then restack'
     output: 'terminal'
-    command: 'git absorb --base "$(gh stack view --json | jq -r ''.branches[0].base'')" --and-rebase -- --update-refs && gh stack rebase --upstack --no-trunk'
+    command: |
+      base=$(gh stack view --json | jq -r '.branches[0].base')
+      git absorb --base "$base" || exit
+      [ -z "$(git status --porcelain)" ] || { git stash push -qu -m lazygit-autostash && trap 'git stash pop -q --index' EXIT; }
+      GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash --update-refs "$base" && gh stack rebase --upstack --no-trunk
 services: {}
 notARepository: prompt
 promptToReturnFromSubprocess: true
